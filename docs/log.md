@@ -1,6 +1,7 @@
 # Directory Update Log
 
 ## 2026-12-17
+* **Update**: [Places](places.md) (issues #130, #131, #132, design audit): Preferences → Default Place shows the selected place as its subtitle (`use_subtitle`), the hint moved into the Places group's description; the main menu, "Back to Map" and "Place Actions" buttons have an accessible label besides their tooltip, and `tests/test_accessible_labels.py` checks every icon-only button in `cirro/` for one; place search shows `phosh_toolkit.widgets.spinner()` instead of a `Gtk.Spinner`. Checked at 360×720 and 1000×700 with the demo data and the default place "Garmisch-Partenkirchen".
 * **Update**: the toolkit pin (manifest, submodule `toolkit/`, reusable workflows) is `v0.14.0` (`a74da69`; the workflows were still on `v0.10.0`). No call changed.
 * **Update**: [Design](design.md) (issue #127): the deprecated style class `dim-label` is replaced by `dimmed` (libadwaita 1.7+; the Flatpak runtime is GNOME 51) in all labels and in `tests/test_warnings.py`.
 * **Update**: [Radar architecture](radar-architecture.md) section "Worker results", [dependencies](dependencies.md) (issue #125): phosh-toolkit v0.13.3 (module and `toolkit/` submodule; `tasks.run` delivers at default priority, phosh-toolkit#100; no API change in `location`, `feedback`, `http`, `style`). Every `GLib.idle_add` in `cirro/` passes `priority=GLib.PRIORITY_DEFAULT`, so worker results arrive while the map keeps redrawing on a slow phone. The reusable workflows stay at v0.10.0.
